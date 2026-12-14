@@ -1,3 +1,8 @@
-node_modules
-vendor
+/vendor/
+/node_modules/
 package-lock.json
+*.zip
+.phpunit.cache
+.phpunit.result.cache
+.wp-env.override.json
+.DS_Store

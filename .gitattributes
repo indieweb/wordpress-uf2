@@ -1,0 +1,18 @@
+# Distribution ignores (excluded from archives and the WordPress.org deploy)
+/.editorconfig       export-ignore
+/.gitattributes      export-ignore
+/.github/            export-ignore
+/.gitignore          export-ignore
+/.wordpress-org/     export-ignore
+/.wp-env.json        export-ignore
+/bin/                export-ignore
+/composer.json       export-ignore
+/composer.lock       export-ignore
+/node_modules/       export-ignore
+/package-lock.json   export-ignore
+/package.json        export-ignore
+/phpcs.xml           export-ignore
+/phpunit.xml.dist    export-ignore
+/README.md           export-ignore
+/tests/              export-ignore
+/vendor/             export-ignore

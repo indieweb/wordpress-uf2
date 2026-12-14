@@ -1,29 +1,22 @@
 {
-  "name": "wordpress-uf2",
-  "description": "Microformats 2 for WordPress!",
-  "dependencies": {
-    "grunt": "^1.4.1"
-  },
-  "devDependencies": {
-    "grunt": "^1.4.1",
-    "grunt-wp-deploy": "^2.1.2",
-    "grunt-wp-i18n": "^1.0.3",
-    "grunt-wp-readme-to-markdown": "^2.1.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/indieweb/wordpress-uf2.git"
-  },
-  "keywords": [
-    "wordpress",
-    "mf2",
-    "microformats2",
-    "indieweb"
-  ],
-  "author": "Matthias Pfefferle",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/indieweb/wordpress-uf2/issues"
-  },
-  "homepage": "https://github.com/indieweb/wordpress-uf2"
+	"name": "wordpress-uf2",
+	"description": "Microformats 2 for WordPress!",
+	"license": "MIT",
+	"private": true,
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/indieweb/wordpress-uf2.git"
+	},
+	"scripts": {
+		"env": "wp-env",
+		"env-start": "wp-env start",
+		"env-stop": "wp-env stop",
+		"env-destroy": "wp-env destroy",
+		"preenv-test": "wp-env start",
+		"env-test": "wp-env run tests-cli --env-cwd=\"wp-content/plugins/wp-uf2\" vendor/bin/phpunit",
+		"lint": "wp-env run cli --env-cwd=\"wp-content/plugins/wp-uf2\" vendor/bin/phpcs"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.3.0"
+	}
 }

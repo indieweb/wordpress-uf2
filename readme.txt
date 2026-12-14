@@ -1,8 +1,9 @@
 === Microformats 2 ===
 Contributors: pfefferle, dshanske, indieweb
 Tags: microformats, indieweb
-Requires at least: 4.7
-Tested up to: 4.9.5
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 7.4
 Stable tag: 1.2.0
 
 Enhances your WordPress theme with Microformats 2 classes.

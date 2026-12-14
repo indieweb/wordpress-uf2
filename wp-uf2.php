@@ -6,57 +6,52 @@
  * Author: IndieWeb WordPress Outreach Club
  * Author URI: https://indieweb.org/WordPress_Outreach_Club
  * Version: 1.2.0
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Text Domain: wp-uf2
+ *
+ * @package Microformats2
  */
 
-add_action( 'after_setup_theme', array( 'UF2_Plugin', 'init' ), 99 );
+namespace Microformats2;
+
+\defined( 'ABSPATH' ) || exit;
+
+\define( 'MICROFORMATS2_PLUGIN_DIR', \plugin_dir_path( __FILE__ ) );
+
+require_once MICROFORMATS2_PLUGIN_DIR . 'includes/class-autoloader.php';
+
+Autoloader::register_path( __NAMESPACE__ . '\Integrations', MICROFORMATS2_PLUGIN_DIR . 'integrations' );
+Autoloader::register_path( __NAMESPACE__, MICROFORMATS2_PLUGIN_DIR . 'includes' );
 
 /**
- * Adds Microformats 2 support to your WordPress theme
- *
- * @author Matthias Pfefferle
+ * Initialize the plugin.
  */
-class UF2_Plugin {
-	/**
-	 * Initialize plugin
-	 */
-	public static function init() {
-		self::plugin_textdomain();
-		require_once dirname( __FILE__ ) . '/includes/class-uf2-settings.php';
-		new UF2_Settings();
+function init(): void {
+	// The third argument must not be hardcoded, to account for relocated folders.
+	\load_plugin_textdomain( 'wp-uf2', false, \dirname( \plugin_basename( __FILE__ ) ) . '/languages' );
 
-		// check if theme already supports Microformats 2
-		if ( current_theme_supports( 'microformats2' ) ) {
-			return;
-		}
+	new Settings();
 
-		if ( 1 === (int) get_option( 'uf2_author' ) ) {
-			require_once dirname( __FILE__ ) . '/includes/class-uf2-author.php';
-			$author = new UF2_Author();
-		}
-
-		require_once dirname( __FILE__ ) . '/includes/class-uf2-comment.php';
-		$comment = new UF2_Comment();
-
-		if ( 1 === (int) get_option( 'uf2_media' ) ) {
-			require_once dirname( __FILE__ ) . '/includes/class-uf2-media.php';
-			$media = new UF2_Media();
-		}
-
-		require_once dirname( __FILE__ ) . '/includes/class-uf2-post.php';
-		$post = new UF2_Post();
-
-		if ( function_exists( 'genesis_html5' ) && genesis_html5() ) {
-			require_once dirname( __FILE__ ) . '/includes/genesis.php';
-		}
+	// Check if the theme already supports Microformats 2.
+	if ( \current_theme_supports( 'microformats2' ) ) {
+		return;
 	}
 
-	/**
-	 * Load language files
-	 */
-	public static function plugin_textdomain() {
-		// Note to self, the third argument must not be hardcoded, to account for relocated folders.
-		load_plugin_textdomain( 'wp-uf2', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	if ( 1 === (int) \get_option( 'uf2_author' ) ) {
+		new Author();
 	}
 
+	new Comment();
+
+	if ( 1 === (int) \get_option( 'uf2_media' ) ) {
+		new Media();
+	}
+
+	new Post();
+
+	if ( \function_exists( 'genesis_html5' ) && \genesis_html5() ) {
+		Integrations\Genesis::init();
+	}
 }
+\add_action( 'after_setup_theme', __NAMESPACE__ . '\init', 99 );

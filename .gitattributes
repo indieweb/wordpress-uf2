@@ -13,6 +13,5 @@
 /package.json        export-ignore
 /phpcs.xml           export-ignore
 /phpunit.xml.dist    export-ignore
-/README.md           export-ignore
 /tests/              export-ignore
 /vendor/             export-ignore

@@ -27,8 +27,7 @@
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
 		"sirbrillig/phpcs-variable-analysis": "^3.0",
 		"phpcsstandards/phpcsextra": "^1.1.0",
-		"wp-cli/i18n-command": "^2.6",
-		"wpreadme2markdown/wp2md": "^4.1"
+		"wp-cli/i18n-command": "^2.6"
 	},
 	"config": {
 		"allow-plugins": {
@@ -57,7 +56,6 @@
 		"lint:fix": [
 			"vendor/bin/phpcbf"
 		],
-		"make-pot": "vendor/bin/wp i18n make-pot . languages/wp-uf2.pot",
-		"wp2md": "vendor/bin/wp2md -i readme.txt -o README.md"
+		"make-pot": "vendor/bin/wp i18n make-pot . languages/wp-uf2.pot"
 	}
 }

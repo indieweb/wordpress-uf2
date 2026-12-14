@@ -8,7 +8,11 @@
 namespace Microformats2;
 
 /**
- * Adds microformats2 support to your posts.
+ * Adds h-entry and h-feed classes to posts and the body.
+ *
+ * Block themes call the same core functions (body_class() in the template
+ * canvas, get_post_class() in the post template block), so these filters
+ * work for classic and block themes alike.
  */
 class Post {
 
@@ -18,11 +22,6 @@ class Post {
 	public function __construct() {
 		\add_filter( 'post_class', array( $this, 'post_classes' ) );
 		\add_filter( 'body_class', array( $this, 'body_classes' ) );
-		\add_filter( 'the_title', array( $this, 'the_title' ), 99, 1 );
-		// The priority ensures that only the content is wrapped, not anything added dynamically by another plugin.
-		\add_filter( 'the_content', array( $this, 'the_post' ), -1, 1 );
-		\add_filter( 'the_excerpt', array( $this, 'the_excerpt' ), -1, 1 );
-
 		\add_filter( 'date_i18n', array( $this, 'fix_c_time_format' ), 10, 3 );
 	}
 
@@ -51,7 +50,12 @@ class Post {
 	public static function post_classes( array $classes ): array {
 		$classes = \array_diff( $classes, array( 'hentry' ) );
 
-		if ( ! \is_singular() ) {
+		/*
+		 * On singular pages the body is the h-entry. Posts in a query loop
+		 * block ("wp-block-post") are other entries, also on singular pages,
+		 * or their properties would end up in the h-entry of the page.
+		 */
+		if ( ! \is_singular() || \in_array( 'wp-block-post', $classes, true ) ) {
 			// Adds a class for microformats v2.
 			$classes[] = 'h-entry';
 			// Add hentry to the same tag as h-entry.
@@ -81,49 +85,5 @@ class Post {
 		}
 
 		return \array_unique( $classes );
-	}
-
-	/**
-	 * Wraps the post title in p-name.
-	 *
-	 * @param string $title The post title.
-	 * @return string The filtered title.
-	 */
-	public static function the_title( $title ) {
-		// Feeds and the plugins that extend them escape titles, so markup would show up as text.
-		if ( ! \is_admin() && ! \is_feed() && \in_the_loop() ) {
-			return "<span class='p-name'>$title</span>";
-		}
-
-		return $title;
-	}
-
-	/**
-	 * Wraps the post content in e-content.
-	 *
-	 * @param string $post The post content.
-	 * @return string The filtered content.
-	 */
-	public static function the_post( $post ): string {
-		if ( ! \is_admin() &&
-			! ( \function_exists( 'is_micropub_post' ) && \is_micropub_post() ) ) {
-			return "<div class='e-content'>\n$post\n</div>";
-		}
-
-		return "\n" . $post . "\n";
-	}
-
-	/**
-	 * Wraps the excerpt in e-content and p-summary.
-	 *
-	 * @param string $post The post excerpt.
-	 * @return string The filtered excerpt.
-	 */
-	public static function the_excerpt( $post ) {
-		if ( ! \is_admin() ) {
-			return "<div class='e-content p-summary'>$post</div>";
-		}
-
-		return $post;
 	}
 }

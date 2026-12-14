@@ -13,7 +13,7 @@
 namespace Microformats2\Tests\Integrations;
 
 use Microformats2\Integrations\Genesis;
-use Microformats2\Post;
+use Microformats2\Legacy\Post;
 
 /**
  * Genesis integration tests.

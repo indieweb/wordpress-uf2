@@ -12,9 +12,9 @@
 
 namespace Microformats2\Integrations;
 
-use Microformats2\Author;
-use Microformats2\Comment;
-use Microformats2\Post;
+use Microformats2\Legacy\Author;
+use Microformats2\Legacy\Comment;
+use Microformats2\Legacy\Post;
 
 /**
  * Genesis integration.

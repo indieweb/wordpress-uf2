@@ -1,14 +1,17 @@
 <?php
 /**
- * Author class.
+ * Legacy author class.
  *
  * @package Microformats2
  */
 
-namespace Microformats2;
+namespace Microformats2\Legacy;
 
 /**
- * Enhances the author and avatar markup.
+ * Wraps the author name in p-author h-card.
+ *
+ * For classic themes only: the author blocks in block themes do not run
+ * the_author, the block filters add the classes there.
  */
 class Author {
 

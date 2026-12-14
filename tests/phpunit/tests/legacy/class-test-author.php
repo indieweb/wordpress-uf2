@@ -1,18 +1,18 @@
 <?php
 /**
- * Tests for Author.
+ * Tests for the legacy author wrapper.
  *
- * The class is only loaded when the uf2_author option is 1, so the tests
- * load it themselves and pin the markup of its filter.
+ * Pins the p-author h-card wrapper of classic themes, and that feeds
+ * keep the plain name.
  *
  * @package Microformats2
  * @group uf2
- * @group author
+ * @group legacy
  */
 
-namespace Microformats2\Tests;
+namespace Microformats2\Tests\Legacy;
 
-use Microformats2\Author;
+use Microformats2\Legacy\Author;
 
 /**
  * Author markup tests.

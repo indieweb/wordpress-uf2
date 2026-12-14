@@ -38,20 +38,29 @@ function init(): void {
 		return;
 	}
 
-	if ( 1 === (int) \get_option( 'uf2_author' ) ) {
-		new Author();
-	}
+	/*
+	 * The settings are registered on init, which runs after this, so pass
+	 * their default: without it they are off until the settings are saved.
+	 */
+	$author = 1 === (int) \get_option( 'uf2_author', 1 );
+	$media  = 1 === (int) \get_option( 'uf2_media', 1 );
 
-	new Comment();
+	// Class filters, which classic and block themes both run.
+	new Post();
 
-	if ( 1 === (int) \get_option( 'uf2_media' ) ) {
+	if ( $media ) {
 		new Media();
 	}
 
-	new Post();
-
-	if ( \function_exists( 'genesis_html5' ) && \genesis_html5() ) {
-		Integrations\Genesis::init();
+	/*
+	 * One or the other, never both: the title, content and comment blocks
+	 * run the same filters the legacy wrappers use, so the properties
+	 * would nest.
+	 */
+	if ( \wp_is_block_theme() ) {
+		Blocks::init( $author );
+	} else {
+		Legacy::init( $author );
 	}
 }
 \add_action( 'after_setup_theme', __NAMESPACE__ . '\init', 99 );

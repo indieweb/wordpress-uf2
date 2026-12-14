@@ -61,7 +61,8 @@ class UF2_Post {
 	 * Adds microformats v2 support to the post title.
 	 */
 	public static function the_title( $title ) {
-		if ( ! is_admin() && in_the_loop() ) {
+		// Feeds and the plugins that extend them escape titles, so markup would show up as text.
+		if ( ! is_admin() && ! is_feed() && in_the_loop() ) {
 			return "<span class='p-name'>$title</span>";
 		}
 

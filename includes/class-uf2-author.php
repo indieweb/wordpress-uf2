@@ -16,7 +16,8 @@ class UF2_Author {
 	 * Adds microformats v2 support to the author.
 	 */
 	public static function the_author( $author ) {
-		if ( ! is_admin() ) {
+		// Feeds treat the author name as plain text, so markup would show up as text.
+		if ( ! is_admin() && ! is_feed() ) {
 			return "<span class='p-author h-card'>$author</span>";
 		}
 

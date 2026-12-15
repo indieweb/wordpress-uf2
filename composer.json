@@ -27,7 +27,7 @@
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
 		"sirbrillig/phpcs-variable-analysis": "^3.0",
 		"phpcsstandards/phpcsextra": "^1.1.0",
-		"wp-cli/i18n-command": "^2.6",
+		"wp-cli/i18n-command": "^3.1",
 		"wpreadme2markdown/wp2md": "^4.1"
 	},
 	"config": {
